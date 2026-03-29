@@ -113,8 +113,8 @@ export default function Menu() {
           <div className="nav-links">
             <NavLink to="/" className={({ isActive }) => isActive ? "active" : undefined}>Home</NavLink>
             <NavLink to="/menu" className={({ isActive }) => isActive ? "active" : undefined}>Menu</NavLink>
-            <a href="#">Reservations</a>
-            <a href="#">Gallery</a>
+            <NavLink to="/reservations" className={({ isActive }) => isActive ? "active" : undefined}>Reservations</NavLink>
+            <NavLink to="/gallery" className={({ isActive }) => isActive ? "active" : undefined}>Gallery</NavLink>
           </div>
           <button className="icon-btn" aria-label="Theme">
             <span className="material-symbols-outlined">light_mode</span>
