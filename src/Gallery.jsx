@@ -95,7 +95,6 @@ export default function Gallery() {
         </section>
 
         <section className="gallery-quote">
-          <div className="bg" />
           <h2>&quot;A painting you can taste.&quot;</h2>
         </section>
 

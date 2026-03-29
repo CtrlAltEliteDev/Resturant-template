@@ -177,6 +177,23 @@
   color: #fff;
   opacity: 0;
   transition: opacity 0.4s ease;
+  z-index: 3;
+}
+
+.g-item .content::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  backdrop-filter: blur(7px) saturate(1.1);
+  -webkit-backdrop-filter: blur(7px) saturate(1.1);
+  background: linear-gradient(to top, rgba(17, 17, 17, 0.34), rgba(17, 17, 17, 0.1));
+  transition: opacity 0.4s ease;
+}
+
+.g-item:hover .content::before {
+  opacity: 1;
 }
 
 .g-item .content small {
@@ -195,27 +212,42 @@
 .gallery-quote {
   position: relative;
   margin-top: 3.5rem;
-  min-height: 330px;
+  min-height: 600px;
   display: grid;
   place-items: center;
   text-align: center;
   overflow: hidden;
-  background: var(--g-accent);
+  background-color: var(--g-accent);
+  background-image: linear-gradient(to bottom, rgba(45, 90, 94, 0.35), rgba(45, 90, 94, 0.35)), url("https://lh3.googleusercontent.com/aida-public/AB6AXuCGiqWQmT-MHhtcgNjRJXBZIXJe7rvB24YVTs2qN8PlI_KxWdw1wOJbXQaq1ciGaBVGoRuXHU8BE0c6MjMMZIRmwy2z2y_2Nsdxj2zeSotFSP9OR6YLwXjcTUnzdh1XkWDIKX2K3rEpd-dBxQw9ADQKz00amLarCYQKNyBMz7V3lWIPKnqXjyVJmKWIYTs2KG8MlPoXfTgyTlQ_JeaZpxmM02Owq45TYbyg4kLply5pqfs_coY9mXW-xdhjaCs1nVGQ47mIP4nm-GsO");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
 }
 
-.gallery-quote .bg {
+.gallery-quote::before,
+.gallery-quote::after {
+  content: "";
   position: absolute;
-  inset: 0;
-  opacity: 0.2;
-  background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCGiqWQmT-MHhtcgNjRJXBZIXJe7rvB24YVTs2qN8PlI_KxWdw1wOJbXQaq1ciGaBVGoRuXHU8BE0c6MjMMZIRmwy2z2y_2Nsdxj2zeSotFSP9OR6YLwXjcTUnzdh1XkWDIKX2K3rEpd-dBxQw9ADQKz00amLarCYQKNyBMz7V3lWIPKnqXjyVJmKWIYTs2KG8MlPoXfTgyTlQ_JeaZpxmM02Owq45TYbyg4kLply5pqfs_coY9mXW-xdhjaCs1nVGQ47mIP4nm-GsO");
-  background-position: center;
-  background-size: cover;
-  filter: grayscale(1) contrast(1.1);
+  left: 0;
+  right: 0;
+  height: 130px;
+  z-index: 1;
+}
+
+.gallery-quote::before {
+  top: 0;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--g-accent) 60%, transparent), transparent);
+}
+
+.gallery-quote::after {
+  bottom: 0;
+  background: linear-gradient(to top, color-mix(in srgb, var(--g-accent) 60%, transparent), transparent);
 }
 
 .gallery-quote h2 {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   color: var(--g-accent-light);
   font-style: italic;
   font-size: clamp(2rem, 6vw, 4.5rem);
@@ -453,6 +485,8 @@
 }
 
 @media (max-width: 1024px) {
+  .gallery-quote { min-height: 420px; }
+  
   .gallery-nav-inner {
     grid-template-columns: 1fr auto;
   }
