@@ -104,10 +104,10 @@ const cocktails = [
   },
 ];
 
-export default function Menu() {
+export default function Menu({ onNavigate }) {
   return (
     <>
-      <Navbar />
+      <Navbar currentTab="menu" onNavigate={onNavigate} />
 
       <main className="menu-page">
         <header className="hero">

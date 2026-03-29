@@ -1,10 +1,10 @@
 import Navbar from "./Navbar";
 import "./Reservation.css";
 
-export default function Reservation() {
+export default function Reservation({ onNavigate }) {
   return (
     <>
-      <Navbar />
+      <Navbar currentTab="reservations" onNavigate={onNavigate} />
 
       <main className="res-page">
         <section className="res-hero">

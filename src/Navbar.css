@@ -39,16 +39,20 @@
   gap: 1.5rem;
 }
 
-.site-links a {
+.site-links button {
   text-decoration: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  font-size: 0.76rem;
+  font-size: 0.9rem;
   color: var(--site-nav-muted);
 }
 
-.site-links a.active,
-.site-links a:hover {
+.site-links button.active,
+.site-links button:hover {
   color: var(--site-nav-primary);
 }
 

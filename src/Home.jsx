@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import Navbar from "./Navbar";
 import "./Home.css";
 
@@ -37,10 +36,10 @@ const specials = [
   },
 ];
 
-export default function Home() {
+export default function Home({ onNavigate }) {
   return (
     <>
-      <Navbar />
+      <Navbar currentTab="home" onNavigate={onNavigate} />
 
       <main className="home-page">
         <section className="home-hero">
@@ -59,9 +58,9 @@ export default function Home() {
               words. Discover our curated tasting experiences.
             </p>
             <div className="home-hero-actions">
-              <Link to="/menu" className="home-btn-primary">
+              <button type="button" className="home-btn-primary" onClick={() => onNavigate("menu")}>
                 View Menu
-              </Link>
+              </button>
               <button type="button" className="home-btn-ghost">
                 Explore Our Space
               </button>

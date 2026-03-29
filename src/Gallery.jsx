@@ -39,10 +39,10 @@ const galleryItems = [
   },
 ];
 
-export default function Gallery() {
+export default function Gallery({ onNavigate }) {
   return (
     <>
-      <Navbar />
+      <Navbar currentTab="gallery" onNavigate={onNavigate} />
 
       <main className="gallery-page">
         <section className="gallery-hero">
