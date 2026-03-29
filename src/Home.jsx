@@ -1,4 +1,5 @@
-import { NavLink, Link } from "react-router-dom";
+import { Link } from "react-router-dom";
+import Navbar from "./Navbar";
 import "./Home.css";
 
 const specials = [
@@ -39,22 +40,7 @@ const specials = [
 export default function Home() {
   return (
     <>
-      <nav className="home-nav">
-        <div className="home-nav-inner">
-          <div className="home-nav-links left">
-            <NavLink to="/" className={({ isActive }) => isActive ? "active" : undefined}>Home</NavLink>
-            <NavLink to="/menu" className={({ isActive }) => isActive ? "active" : undefined}>Menu</NavLink>
-            <NavLink to="/reservations" className={({ isActive }) => isActive ? "active" : undefined}>Reservations</NavLink>
-          </div>
-          <div className="home-brand">The Curated Canvas</div>
-          <div className="home-nav-links right">
-            <NavLink to="/gallery" className={({ isActive }) => isActive ? "active" : undefined}>Gallery</NavLink>
-            <button className="home-icon-btn" aria-label="Theme">
-              <span className="material-symbols-outlined">light_mode</span>
-            </button>
-          </div>
-        </div>
-      </nav>
+      <Navbar />
 
       <main className="home-page">
         <section className="home-hero">

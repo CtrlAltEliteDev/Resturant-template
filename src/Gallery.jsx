@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import Navbar from "./Navbar";
 import "./Gallery.css";
 
 const galleryItems = [
@@ -42,31 +42,7 @@ const galleryItems = [
 export default function Gallery() {
   return (
     <>
-      <nav className="gallery-nav">
-        <div className="gallery-nav-inner">
-          <div className="gallery-brand">The Curated Canvas</div>
-          <div className="gallery-links">
-            <NavLink to="/" className={({ isActive }) => (isActive ? "active" : undefined)}>
-              Home
-            </NavLink>
-            <NavLink to="/menu" className={({ isActive }) => (isActive ? "active" : undefined)}>
-              Menu
-            </NavLink>
-            <NavLink
-              to="/reservations"
-              className={({ isActive }) => (isActive ? "active" : undefined)}
-            >
-              Reservations
-            </NavLink>
-            <NavLink to="/gallery" className={({ isActive }) => (isActive ? "active" : undefined)}>
-              Gallery
-            </NavLink>
-          </div>
-          <button className="gallery-icon-btn" aria-label="Theme">
-            <span className="material-symbols-outlined">light_mode</span>
-          </button>
-        </div>
-      </nav>
+      <Navbar />
 
       <main className="gallery-page">
         <section className="gallery-hero">

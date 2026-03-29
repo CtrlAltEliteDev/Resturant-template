@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import Navbar from "./Navbar";
 import "./Menu.css";
 
 const appetizers = [
@@ -107,20 +107,7 @@ const cocktails = [
 export default function Menu() {
   return (
     <>
-      <nav className="top-nav">
-        <div className="top-nav-inner">
-          <div className="brand">The Curated Canvas</div>
-          <div className="nav-links">
-            <NavLink to="/" className={({ isActive }) => isActive ? "active" : undefined}>Home</NavLink>
-            <NavLink to="/menu" className={({ isActive }) => isActive ? "active" : undefined}>Menu</NavLink>
-            <NavLink to="/reservations" className={({ isActive }) => isActive ? "active" : undefined}>Reservations</NavLink>
-            <NavLink to="/gallery" className={({ isActive }) => isActive ? "active" : undefined}>Gallery</NavLink>
-          </div>
-          <button className="icon-btn" aria-label="Theme">
-            <span className="material-symbols-outlined">light_mode</span>
-          </button>
-        </div>
-      </nav>
+      <Navbar />
 
       <main className="menu-page">
         <header className="hero">

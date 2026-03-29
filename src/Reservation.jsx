@@ -1,32 +1,10 @@
-import { NavLink } from "react-router-dom";
+import Navbar from "./Navbar";
 import "./Reservation.css";
 
 export default function Reservation() {
   return (
     <>
-      <nav className="res-nav">
-        <div className="res-nav-inner">
-          <div className="res-brand">The Curated Canvas</div>
-          <div className="res-links">
-            <NavLink to="/" className={({ isActive }) => (isActive ? "active" : undefined)}>
-              Home
-            </NavLink>
-            <NavLink to="/menu" className={({ isActive }) => (isActive ? "active" : undefined)}>
-              Menu
-            </NavLink>
-            <NavLink
-              to="/reservations"
-              className={({ isActive }) => (isActive ? "active" : undefined)}
-            >
-              Reservations
-            </NavLink>
-            <NavLink to="/gallery" className={({ isActive }) => isActive ? "active" : undefined}>Gallery</NavLink>
-          </div>
-          <button className="res-theme-btn" aria-label="Theme">
-            <span className="material-symbols-outlined">dark_mode</span>
-          </button>
-        </div>
-      </nav>
+      <Navbar />
 
       <main className="res-page">
         <section className="res-hero">
